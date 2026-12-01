@@ -38,8 +38,49 @@
   (P.links || []).forEach(function (l) { cta.appendChild(link(l, "btn")); });
 
   /* ---------- about ---------- */
+  var hs = $("headshot");
+  if (P.headshot) { hs.src = safeUrl(P.headshot); hs.alt = "Portrait of " + P.name; }
+  else { hs.remove(); }
   P.about.paragraphs.forEach(function (t) { $("about-text").appendChild(el("p", { text: t })); });
   P.about.interests.forEach(function (t) { $("interests").appendChild(el("li", { text: t })); });
+
+  /* ---------- current projects (featured) ---------- */
+  var current = P.current || [];
+  if (!current.length) { $("current").remove(); var nl = document.querySelector('a[href="#current"]'); if (nl) nl.remove(); }
+  current.forEach(function (p) {
+    var body = el("div", { cls: "feature-body" }, [
+      el("div", { cls: "meta", text: [p.status, p.dates].filter(Boolean).join(" · ") }),
+      el("h3", { text: p.title }),
+      p.org ? el("div", { cls: "org", text: p.org }) : null
+    ]);
+    (p.paragraphs || []).forEach(function (t) { body.appendChild(el("p", { text: t })); });
+    if (p.contributions && p.contributions.length) {
+      body.appendChild(el("h4", { cls: "small-h", text: "My contributions" }));
+      var ul = el("ul");
+      p.contributions.forEach(function (h) { ul.appendChild(el("li", { text: h })); });
+      body.appendChild(ul);
+    }
+    if (p.tags && p.tags.length) {
+      var tg = el("div", { cls: "tags" });
+      p.tags.forEach(function (t) { tg.appendChild(el("span", { text: t })); });
+      body.appendChild(tg);
+    }
+    if (p.links && p.links.length) {
+      var cl = el("div", { cls: "card-links" });
+      p.links.forEach(function (l) { cl.appendChild(link(l)); });
+      body.appendChild(cl);
+    }
+    var kids = [];
+    if (p.image) {
+      var fig = el("figure", { cls: "feature-media" }, [
+        el("img", { attrs: { src: safeUrl(p.image), alt: p.imageAlt || p.title, loading: "lazy" } })
+      ]);
+      if (p.caption) fig.appendChild(el("figcaption", { text: p.caption }));
+      kids.push(fig);
+    }
+    kids.push(body);
+    $("current-list").appendChild(el("article", { cls: "feature" + (p.image ? "" : " no-media") }, kids));
+  });
 
   /* ---------- projects + filters ---------- */
   var placeholderSVG =
@@ -47,9 +88,9 @@
 
   var cards = [];
   P.projects.forEach(function (p) {
-    var thumb = el("div", { cls: "thumb" });
+    var thumb = el("div", { cls: "thumb" + (p.imageFit === "contain" ? " contain" : "") });
     if (p.image) {
-      var img = el("img", { attrs: { src: safeUrl(p.image), alt: p.title + " preview", loading: "lazy" } });
+      var img = el("img", { attrs: { src: safeUrl(p.image), alt: p.imageAlt || (p.title + " preview"), loading: "lazy" } });
       thumb.appendChild(img);
     } else {
       thumb.innerHTML = placeholderSVG; // static, trusted string
@@ -113,7 +154,7 @@
     (x.bullets || []).forEach(function (b) { ul.appendChild(el("li", { text: b })); });
     $("timeline").appendChild(
       el("li", {}, [
-        el("div", { cls: "when", text: x.start + " – " + x.end }),
+        el("div", { cls: "when", text: x.start === x.end || !x.end ? x.start : x.start + " – " + x.end }),
         el("h3", { text: x.role }),
         el("div", { cls: "org", text: [x.org, x.location].filter(Boolean).join(" · ") }),
         ul
@@ -137,7 +178,7 @@
   });
 
   /* ---------- contact + footer ---------- */
-  $("contact-text").textContent = "Interested in working together or want to talk about a project? Get in touch.";
+  $("contact-text").textContent = P.contactText || "Interested in working together or want to talk about a project? Get in touch.";
   $("contact-cta").appendChild(link({ label: P.email, url: "mailto:" + P.email }, "btn primary"));
   (P.links || []).forEach(function (l) { $("contact-cta").appendChild(link(l, "btn")); });
   $("footer-text").textContent = "© " + new Date().getFullYear() + " " + P.name + (P.location ? " · " + P.location : "");
