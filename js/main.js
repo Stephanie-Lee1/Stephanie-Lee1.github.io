@@ -234,7 +234,7 @@
       function fact(label, value) { if (value) { facts.appendChild(el("dt", { text: label })); facts.appendChild(el("dd", { text: value })); } }
       fact("Team", p.people && p.people.length ? p.people.join(", ") : p.team);
       fact("Advisors", (p.advisors || []).join(", "));
-      fact("Partners", p.partners);
+      fact("Contributors", (p.contributors || []).join(", "));
       aspectRows(p).forEach(function (r) { fact(r[0], r[1]); });
       root.appendChild(facts);
 

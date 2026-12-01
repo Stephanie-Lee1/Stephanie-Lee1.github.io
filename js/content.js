@@ -51,7 +51,7 @@ window.PORTFOLIO = {
       dates: "2026 – Present",
       people: ["Nathanael Chao", "Daniel Gomes", "Stephanie Lee", "Theodore Mah", "Nandana Nair", "Ashley Reyes"],
       advisors: ["Prof. Haichong Zhang", "Prof. Yihao Zheng", "Xihan Ma"],
-      partners: "University of California, Irvine",
+      contributors: ["Worcester Polytechnic Institute", "University of California, Irvine"],
       summary:
         "A robotic system that automatically positions a multiphoton imaging probe over suspicious spots on a patient's forearm for early melanoma detection. I am designing the gantry-based manipulator that carries the 7 kg probe.",
       aspects: {
@@ -85,7 +85,7 @@ window.PORTFOLIO = {
       category: "Research · NASA Ames Research Center",
       dates: "2026 – Present",
       people: ["Stephanie Lee", "James Gloyd", "Olivia Formoso", "Kenneth Cheung"],
-      partners: "NASA Ames Research Center · ARMADAS project",
+      contributors: ["NASA Ames Research Center · ARMADAS project"],
       summary:
         "A modular power management and distribution (PMAD) network that lets robots building lunar surface infrastructure route power from generators to loads. Prototype units transferred power at 95% efficiency, and the work has been accepted as a paper to the IEEE Aerospace Conference.",
       aspects: {
@@ -116,6 +116,7 @@ window.PORTFOLIO = {
       category: "Industrial Automation",
       dates: "2025",
       team: "4 team members",
+      contributors: ["Worcester Polytechnic Institute"],
       summary:
         "A multi-robot workcell in which two UR5e arms and a FANUC M-1iA, coordinated by a PLC, move randomly placed cubes onto conveyors, pair them, and stack them onto a pallet. The cell ran continuously with no human intervention and transferred 100% of blocks.",
       aspects: {
@@ -145,6 +146,7 @@ window.PORTFOLIO = {
       category: "Manipulator Design & Control",
       dates: "2025",
       team: "3 team members",
+      contributors: ["Worcester Polytechnic Institute"],
       summary:
         "A 4-DoF manipulator that uses a calibrated camera to find colored balls and sort them. It reached 94% grasp success with sub-centimeter placement accuracy over 30+ trials.",
       aspects: {
@@ -172,6 +174,7 @@ window.PORTFOLIO = {
       category: "Mobile Robotics",
       dates: "2026",
       team: "3 team members",
+      contributors: ["Worcester Polytechnic Institute"],
       summary:
         "A TurtleBot3 that explores an unknown maze on its own with LiDAR, builds a map, returns to its start, and localizes itself in the finished map. It mapped the full maze in about 220 seconds with no collisions or human input.",
       aspects: {
@@ -181,6 +184,12 @@ window.PORTFOLIO = {
       },
       image: "assets/navigation-slam.jpg",
       imageAlt: "Laptop showing the robot's completed occupancy map of the maze in RViz, next to the TurtleBot3 on the lab table",
+      gallery: [
+        { src: "assets/slam-gallery-1.jpg", alt: "RViz showing the completed maze map with the planned path back to the start" },
+        { src: "assets/slam-gallery-2.jpg", alt: "Gazebo simulation beside the RViz map during testing" },
+        { src: "assets/slam-gallery-3.jpg", alt: "TurtleBot3 in the maze while the laptop shows the map being built" },
+        { src: "assets/slam-gallery-4.jpg", alt: "RViz map partway through exploration, with frontiers highlighted" }
+      ],
       description: [
         "Autonomous navigation is a foundation for robots in warehouses, search and rescue, and planetary exploration, where they must work in unknown environments without constant human help. At its center is SLAM (simultaneous localization and mapping), which lets a robot build a map of its surroundings while estimating its own position within it.",
         "On a TurtleBot3 running ROS 2, the robot explores an unknown maze with LiDAR-based SLAM. A custom node finds frontiers, the boundaries between explored and unexplored space, and ranks them by distance, heading, navigation risk, and unexplored area. A custom A* planner finds paths on a dilated configuration space with a risk map that keeps the robot away from walls, and a turn-drive controller follows the path. Once the map is complete, the robot returns to its start and uses AMCL to localize itself within the finished map."
@@ -195,9 +204,10 @@ window.PORTFOLIO = {
     },
     {
       id: "autonomous-navigation-robot",
-      title: "Autonomous Navigation Robot",
+      title: "Mobile Robot And Sensor Design",
       category: "Sensing & Perception",
       dates: "2025",
+      contributors: ["Worcester Polytechnic Institute"],
       summary:
         "A mobile robot that localizes itself with odometry, follows a grid while avoiding obstacles, adapts its speed on slopes, and weighs its payload in real time. It completed 98% of navigation tasks.",
       aspects: {
@@ -205,8 +215,8 @@ window.PORTFOLIO = {
         software: [],
         products: ["IMU", "Load cell with AD620 amplifier", "IR line sensors", "Sharp IR & ultrasonic rangefinders"]
       },
-      image: "assets/autonomous-navigation-robot.jpg",
-      imageAlt: "Mobile robot with a green 3D-printed body, a wheeled base, and an orange linkage arm with a gripper",
+      image: "assets/mobile-robot-sensor-design.jpg",
+      imageAlt: "Wheeled robot with a yellow 3D-printed arm and bin, a load cell, and ultrasonic sensors on a grid-lined floor next to a blue bucket",
       description: [
         "This project combined several sensing systems on one mobile robot: odometry for localization, an IMU for terrain awareness, a load cell for payload monitoring, and IR, Sharp IR, and ultrasonic sensors for navigating a grid and avoiding obstacles."
       ],
@@ -225,6 +235,7 @@ window.PORTFOLIO = {
       category: "Mechanical Design & Motor Control",
       dates: "2025",
       team: "4 team members",
+      contributors: ["Worcester Polytechnic Institute"],
       summary:
         "A four-bar linkage pick-and-place robot designed and simulated in SolidWorks and driven with inverse kinematics. It placed objects with 98% accuracy and ±0.8 mm precision.",
       aspects: {
@@ -260,7 +271,7 @@ window.PORTFOLIO = {
       dates: "2025 – 2026",
       people: ["Stephanie Lee", "Emily Lei", "Amanda Longo", "Jeronimo Ruiz Fernandez"],
       advisors: ["Prof. Elizabeth Ryder", "Prof. Douglas Creed", "Dr. Numpon Insin", "Dr. Panawan Vanaphuti", "Patompong Leksomboon"],
-      partners: "SCG Chemicals (sponsor) · Chulalongkorn University",
+      contributors: ["Worcester Polytechnic Institute", "SCG Chemicals (sponsor)", "Chulalongkorn University"],
       summary:
         "With SCG Chemicals and Chulalongkorn University, our team field-tested a microbial grease treatment in Bangkok restaurants and studied how kitchens manage fats, oils, and grease. Grease accumulation fell by 38–70% in restaurants with complete measurements, and our recommendations guided further product development.",
       aspects: {
@@ -287,6 +298,7 @@ window.PORTFOLIO = {
       tags: ["Research"],
       documents: [
         { label: "Report (PDF)", url: "assets/IQP_FOG_Management_Bangkok.pdf" },
+        { label: "Presentation (PDF)", url: "assets/IQP_Final_Presentation.pdf" },
         { label: "Instagram Post (PNG)", url: "assets/IQP_Instagram_Post.png" }
       ],
       videos: [{ label: "Presentation", url: "https://www.youtube.com/watch?v=U2AL5EO8thg&t=250s" }]
@@ -296,6 +308,7 @@ window.PORTFOLIO = {
       title: "Ford Model-T Restoration",
       category: "Mechanical Design",
       dates: "2022 – 2023",
+      contributors: ["Henry M. Gunn High School"],
       summary:
         "A team restoration of a Ford Model-T covering the bodywork, suspension, engine, cooling, and steering. I led the custom manufacturing of replacement parts from scrap metal to match the original geometry.",
       aspects: {
@@ -305,6 +318,9 @@ window.PORTFOLIO = {
       },
       image: "assets/model-t.jpg",
       imageAlt: "Ford Model-T being restored in a shop, with the radiator, front axle, and red-spoked wheels installed",
+      gallery: [
+        { src: "assets/model-t-gallery-1.jpg", alt: "Team working on the Model-T engine bay and wiring" }
+      ],
       description: [
         "Working in a team, I helped restore a Ford Model-T, focusing on the design and fabrication of its mechanical systems: the bodywork, suspension, engine, cooling, and steering.",
         "Many original parts were missing or damaged, so I led the custom manufacturing of replacements from scrap metal using manual tools such as a drill press, welder, bandsaw, and plasma cutter, combining conventional and improvised techniques to match the original part geometry."
@@ -370,8 +386,8 @@ window.PORTFOLIO = {
       role: "Site Director",
       org: "Integem",
       location: "Palo Alto, CA",
-      start: "2024",
-      end: "2025",
+      start: "2024 & 2025",
+      end: "",
       bullets: [
         "Led a team of instructors in a robotics education program serving over 550 students.",
         "Taught robot assembly, mechanical systems, wiring, and Python, and troubleshot 100+ student robotics projects."
