@@ -65,13 +65,33 @@
     paragraphs.forEach(function (t) { $("about-text").appendChild(el("p", { text: t })); });
     P.about.interests.forEach(function (t) { $("interests").appendChild(el("li", { text: t })); });
   }
+  var ICONS = {
+    email: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>',
+    linkedin: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.2v.1M12 17v-6.5M12 13.2c0-1.6 1.1-2.7 2.5-2.7s2.5 1 2.5 2.7V17"/></svg>',
+    youtube: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.2 9.3v5.4l4.6-2.7z" class="fill"/></svg>',
+    link: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>'
+  };
+  function iconFor(url) {
+    if (/^mailto:/i.test(url)) return "email";
+    if (/linkedin\.com/i.test(url)) return "linkedin";
+    if (/youtube\.com|youtu\.be/i.test(url)) return "youtube";
+    return "link";
+  }
   function renderContact() {
-    if (!$("contact-text")) return;
-    $("contact-text").textContent = P.contactText || "";
     var ul = $("contact-links");
-    ul.appendChild(el("li", {}, [link({ label: P.email, url: "mailto:" + P.email })]));
-    (P.links || []).forEach(function (l) { ul.appendChild(el("li", {}, [link(l)])); });
-    if (P.resume) ul.appendChild(el("li", {}, [link({ label: "Resume (PDF)", url: P.resume })]));
+    if (!ul) return;
+    var items = [{ label: P.email, url: "mailto:" + P.email }].concat(P.links || []);
+    items.forEach(function (it) {
+      var a = link(it, "contact-item");
+      var icon = el("span", { cls: "contact-icon" });
+      icon.innerHTML = ICONS[iconFor(it.url)]; // static, trusted SVG
+      var kind = { email: "Email", linkedin: "LinkedIn", youtube: "YouTube", link: "Link" }[iconFor(it.url)];
+      a.textContent = "";
+      a.appendChild(icon);
+      a.appendChild(el("span", { cls: "contact-kind", text: kind }));
+      a.appendChild(el("span", { cls: "contact-value", text: it.label === kind ? (it.display || it.label) : it.label }));
+      ul.appendChild(el("li", {}, [a]));
+    });
   }
   function aspectRows(p) {
     var a = p.aspects || {}, rows = [];
@@ -125,7 +145,7 @@
     var cards = P.projects.map(function (p) { var c = card(p); $("project-grid").appendChild(c); return c; });
     var tagSet = {};
     P.projects.forEach(function (p) { (p.tags || []).forEach(function (t) { tagSet[t] = true; }); });
-    var tags = ["All"].concat(Object.keys(tagSet).sort());
+    var tags = ["All"].concat(P.filters && P.filters.length ? P.filters.filter(function (t) { return tagSet[t]; }) : Object.keys(tagSet).sort());
     var btns = [];
     function applyFilter(tag) {
       cards.forEach(function (c) { c.hidden = !(tag === "All" || c._tags.indexOf(tag) !== -1); });

@@ -8,14 +8,14 @@ window.PORTFOLIO = {
   name: "Stephanie Lee",
   title: "Mechanical & Robotics Engineering · WPI ’27",
   tagline:
-    "I design robotic mechanisms for aerospace and medical applications, taking them from CAD and FEA through fabrication and testing.",
+    "I design mechanical systems with an interest in robotic mechanisms for aerospace and medical applications, taking them from CAD and FEA through fabrication and testing.",
   location: "Bay Area, CA",
   email: "stephanieshinfanglee@gmail.com",
   resume: "assets/Stephanie_Lee_Resume.pdf",
   headshot: "assets/headshot.jpg",
   links: [
-    { label: "LinkedIn", url: "https://www.linkedin.com/in/stephanie-lee-5aa43429a/" },
-    { label: "YouTube", url: "https://www.youtube.com/channel/UCxZn2MdALNB7seroPwPm4Qw" }
+    { label: "LinkedIn", display: "stephanie-lee-5aa43429a", url: "https://www.linkedin.com/in/stephanie-lee-5aa43429a/" },
+    { label: "YouTube", display: "@StephanieLee-w2e", url: "https://www.youtube.com/channel/UCxZn2MdALNB7seroPwPm4Qw" }
   ],
 
   about: {
@@ -48,7 +48,7 @@ window.PORTFOLIO = {
       current: true,
       title: "Robot-Assisted Imaging Of Skin Diseases",
       category: "Major Qualifying Project",
-      dates: "Aug 2025 – Present",
+      dates: "2026 – Present",
       people: ["Nathanael Chao", "Daniel Gomes", "Stephanie Lee", "Theodore Mah", "Nandana Nair", "Ashley Reyes"],
       advisors: ["Prof. Haichong Zhang", "Prof. Yihao Zheng", "Xihan Ma"],
       partners: "University of California, Irvine",
@@ -64,7 +64,7 @@ window.PORTFOLIO = {
       imageFit: "contain",
       description: [
         "Researchers at UC Irvine are developing FLAME (Fast Large Area Multiphoton Exoscope), a high-resolution optical imaging system for melanoma diagnosis. The probe has a small field of view and is currently positioned by hand on a manual arm, which is slow and depends on the operator's skill.",
-        "Our six-person team is building a robotic system that finds a ring marker placed around a spot of interest on a patient's forearm and automatically aligns the probe over it. The project has three parts: a custom manipulator, an RGB-D vision pipeline that localizes the marker in 3D, and a simulation of the full workflow used to test the pipeline before physical deployment.",
+        "Our team is building a robotic system that finds a ring marker placed around a spot of interest on a patient's forearm and automatically aligns the probe over it. The project has three parts: a custom manipulator, an RGB-D vision pipeline that localizes the marker in 3D, and a simulation of the full workflow used to test the pipeline before physical deployment.",
         "For the hardware, we compared serial, SCARA, parallel, and gantry designs. A gantry offers the payload capacity and rigidity needed to hold the probe steady, and it avoids the long lever arms and weak joints of a SCARA arm. The vertical axis uses non-backdrivable actuation so the probe cannot fall onto the patient if power is lost, and the system adds layered safety measures: torque and velocity limits that trigger a protective stop, compliant coverings, and an operator dead-man switch."
       ],
       contributions: [
@@ -74,7 +74,7 @@ window.PORTFOLIO = {
         "Building a simulation of the robot, human arm, and ring marker to test the full pipeline before deployment.",
         "Authored the proposal's hardware methodology, hardware deliverables, and risk analysis."
       ],
-      tags: ["Research", "Medical robotics", "Manipulators"],
+      tags: ["Research", "Medical Robotics"],
       documents: [],
       videos: []
     },
@@ -106,7 +106,7 @@ window.PORTFOLIO = {
         "Developed a reliability model that predicts the performance and failure probability of modular PMAD networks with 88% accuracy.",
         "First author of the accepted IEEE Aerospace Conference paper."
       ],
-      tags: ["Research", "Space robotics"],
+      tags: ["Research", "Space Robotics"],
       documents: [],
       videos: []
     },
@@ -136,7 +136,7 @@ window.PORTFOLIO = {
         "Set robot base placements and shared work zones through reach, singularity, and collision studies.",
         "Achieved 100% block transfer with vision-guided paired picking."
       ],
-      tags: ["Industrial automation", "Manipulators"],
+      tags: ["Industrial Automation"],
       documents: [{ label: "Report (PDF)", url: "assets/RBE4815_Palletizing_Workcell_Report.pdf" }],
       videos: [{ label: "Demo", url: "https://youtu.be/sUMbV3gleSE" }]
     },
@@ -162,7 +162,7 @@ window.PORTFOLIO = {
         "95% object detection accuracy with calibrated vision localization.",
         "94% grasp success and sub-centimeter placement accuracy over 30+ physical trials."
       ],
-      tags: ["Manipulators"],
+      tags: ["Industrial Automation"],
       documents: [],
       videos: [{ label: "Demo", url: "https://youtu.be/rK4FoTDJ8zM" }]
     },
@@ -191,7 +191,7 @@ window.PORTFOLIO = {
         "Completed 98% of navigation tasks.",
         "Mapped the entire maze in about 220 seconds with no collisions or human intervention, and localized with AMCL in less than one full turn."
       ],
-      tags: ["Mobile robots"],
+      tags: ["Mobile Robotics"],
       documents: [{ label: "Report (PDF)", url: "assets/RBE3002_Autonomous_SLAM_Report.pdf" }],
       videos: [
         { label: "Demo 1", url: "https://youtu.be/6PzHe23I12I" },
@@ -221,7 +221,7 @@ window.PORTFOLIO = {
         "±0.8 mm motor-control precision.",
         "98% placement accuracy."
       ],
-      tags: ["Manipulators", "Mechanical design"],
+      tags: ["Industrial Automation"],
       documents: [],
       videos: [{ label: "Demo", url: "https://www.youtube.com/watch?v=YdptP1Qqu5k" }]
     },
@@ -248,7 +248,7 @@ window.PORTFOLIO = {
       ],
       description: [
         "Fats, oils, and grease (FOG) poured down kitchen drains cool, solidify, and clog sewer lines, contributing to flooding and poor sanitation in Bangkok's dense food districts. Although grease traps are required, inconsistent maintenance and limited access to effective treatment let large volumes of FOG reach the city's waterways.",
-        "Our team of four WPI and three Chulalongkorn students studied grease management in restaurants along Banthat Thong Road in the Pathum Wan district. We interviewed 13 restaurants, measured baseline grease accumulation, and ran a 3-week field trial of SCG Chemicals' microbial treatment with 7 of them, checking in weekly on grease levels, odor, and ease of use. We also created an environmental awareness brochure, endorsed by SCGC, linking FOG disposal to canal pollution.",
+        "Our team of WPI and Chulalongkorn students studied grease management in restaurants along Banthat Thong Road in the Pathum Wan district. We interviewed 13 restaurants, measured baseline grease accumulation, and ran a 3-week field trial of SCG Chemicals' microbial treatment with 7 of them, checking in weekly on grease levels, odor, and ease of use. We also created an environmental awareness brochure, endorsed by SCGC, linking FOG disposal to canal pollution.",
         "The treatment reduced grease and odor and made grease traps easier to clean, but it lasted less long in small under-sink traps than in large centralized systems. Restaurants valued odor control, ease of use, and fit with their workflow more than grease reduction alone, and price affected willingness to buy. We recommended building environmental education into the product rollout, improving durability in small traps, simplifying use in busy kitchens, and addressing price through durability or cost."
       ],
       results: [
@@ -256,7 +256,7 @@ window.PORTFOLIO = {
         "Almost all participating restaurants reported that cleaning was easier by the end of testing.",
         "Co-wrote the report's introduction, findings, and conclusions and recommendations."
       ],
-      tags: ["Research", "Fieldwork"],
+      tags: ["Research"],
       documents: [
         { label: "Report (PDF)", url: "assets/IQP_FOG_Management_Bangkok.pdf" },
         { label: "Instagram Post (PNG)", url: "assets/IQP_Instagram_Post.png" }
@@ -282,11 +282,14 @@ window.PORTFOLIO = {
         "Many original parts were missing or damaged, so I led the custom manufacturing of replacements from scrap metal using manual tools such as a drill press, welder, bandsaw, and plasma cutter, combining conventional and improvised techniques to match the original part geometry."
       ],
       results: [],
-      tags: ["Mechanical design"],
+      tags: [],
       documents: [],
       videos: []
     }
   ],
+
+  // Filter buttons on the home page, in this order ("All" is added first automatically).
+  filters: ["Industrial Automation", "Medical Robotics", "Research", "Mobile Robotics", "Space Robotics"],
 
   /* ---------- EXPERIENCE (About page) ---------- */
   experience: [
@@ -307,7 +310,7 @@ window.PORTFOLIO = {
       role: "Undergraduate Researcher, Major Qualifying Project",
       org: "Worcester Polytechnic Institute · with UC Irvine",
       location: "Worcester, MA",
-      start: "Aug 2025",
+      start: "2026",
       end: "Present",
       bullets: [
         "Designing a gantry-based 4-DoF manipulator to position the ~7 kg FLAME imaging probe for melanoma detection, validated with FEA and simulation."
@@ -362,8 +365,5 @@ window.PORTFOLIO = {
     "Robotics": ["Kinematics (DH, Jacobians)", "Trajectory planning", "ROS 2, SLAM, AMCL", "Camera calibration & vision", "UR5e and FANUC programming"],
     "Controls & Electronics": ["PLC programming (Modbus TCP)", "Arduino", "Motor control (PWM)", "Sensors & sensor fusion", "Soldering"],
     "Fabrication": ["3D printing", "CNC & laser cutting", "Welding & plasma cutting", "Drill press, bandsaw, belt sander"]
-  },
-
-  contactText:
-    "I am applying to graduate programs and am always glad to talk about robotic mechanical design, research opportunities, or any of my projects."
+  }
 };
