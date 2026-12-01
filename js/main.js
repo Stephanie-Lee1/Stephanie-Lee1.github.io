@@ -42,7 +42,7 @@
       { label: "Experience & Education", url: "about.html#experience" }
     ]);
     group("Current Projects", current.map(function (p) { return { label: p.title, url: projectUrl(p) }; }));
-    group("Projects", past.map(function (p) { return { label: p.title, url: projectUrl(p) }; }));
+    group("All Projects", P.projects.map(function (p) { return { label: p.title, url: projectUrl(p) }; }));
     var more = [];
     if (P.resume) more.push({ label: "Resume (PDF)", url: P.resume });
     more.push({ label: "Contact", url: page === "project" ? "index.html#contact" : "#contact" });
@@ -122,9 +122,9 @@
     if (current.length) current.forEach(function (p) { $("current-grid").appendChild(card(p)); });
     else $("current").remove();
 
-    var cards = past.map(function (p) { var c = card(p); $("project-grid").appendChild(c); return c; });
+    var cards = P.projects.map(function (p) { var c = card(p); $("project-grid").appendChild(c); return c; });
     var tagSet = {};
-    past.forEach(function (p) { (p.tags || []).forEach(function (t) { tagSet[t] = true; }); });
+    P.projects.forEach(function (p) { (p.tags || []).forEach(function (t) { tagSet[t] = true; }); });
     var tags = ["All"].concat(Object.keys(tagSet).sort());
     var btns = [];
     function applyFilter(tag) {
@@ -183,7 +183,7 @@
     } else {
       var p = P.projects[idx];
       document.title = p.title + " | " + P.name;
-      root.appendChild(el("p", { cls: "crumb" }, [link({ label: "← All Projects", url: p.current ? "index.html#current" : "index.html#projects" })]));
+      root.appendChild(el("p", { cls: "crumb" }, [link({ label: "← All Projects", url: "index.html#projects" })]));
       root.appendChild(el("p", { cls: "eyebrow", text: [p.category, p.dates].filter(Boolean).join(" · ") }));
       root.appendChild(el("h1", { cls: "project-title", text: p.title }));
       root.appendChild(el("p", { cls: "lead", text: p.summary }));

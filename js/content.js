@@ -74,20 +74,20 @@ window.PORTFOLIO = {
         "Building a simulation of the robot, human arm, and ring marker to test the full pipeline before deployment.",
         "Authored the proposal's hardware methodology, hardware deliverables, and risk analysis."
       ],
-      tags: ["Medical robotics", "Manipulators"],
+      tags: ["Research", "Medical robotics", "Manipulators"],
       documents: [],
       videos: []
     },
     {
       id: "nasa-pmad-paper",
       current: true,
-      title: "First-Author Paper: Modular Power Distribution For Autonomous Lunar Construction",
-      category: "Accepted · IEEE Aerospace Conference",
+      title: "Modular Power Distribution For Autonomous Lunar Construction",
+      category: "Research · NASA Ames Research Center",
       dates: "2026 – Present",
-      people: ["Stephanie Lee (first author)"],
+      people: ["Stephanie Lee", "James Gloyd", "Olivia Formoso", "Kenneth Cheung"],
       partners: "NASA Ames Research Center · ARMADAS project",
       summary:
-        "A paper, accepted to the IEEE Aerospace Conference, on the power distribution network I developed at NASA Ames for robots that assemble lunar surface infrastructure. The modular units transferred power from generator to load at 95% efficiency.",
+        "A modular power management and distribution (PMAD) network that lets robots building lunar surface infrastructure route power from generators to loads. Prototype units transferred power at 95% efficiency, and the work has been accepted as a paper to the IEEE Aerospace Conference.",
       aspects: {
         application: "Space robotics · lunar surface construction",
         software: ["SolidWorks", "Reliability modeling"],
@@ -95,15 +95,18 @@ window.PORTFOLIO = {
       },
       image: "",
       description: [
-        "NASA's ARMADAS project develops robots that autonomously assemble infrastructure on the lunar surface. Those structures need a way to carry power between generators and loads, so during my internship I led the power management and distribution (PMAD) network effort.",
-        "I designed modular electromechanical PMAD units that fit into the robotically assembled structures, manufactured units for the network, and tested power transfer through it. To estimate how well larger networks would hold up, I built a reliability model that predicts the performance and failure probability of modular PMAD networks. I am now the first author of a paper on this work, which has been accepted to the IEEE Aerospace Conference."
+        "NASA's ARMADAS (Automated Reconfigurable Mission Adaptive Digital Assembly Systems) project develops robots that autonomously assemble structures from modular building blocks, with the goal of constructing infrastructure on the lunar surface. Once those structures are built, they also need to carry power: generators and the equipment that uses power will sit at different points, and the network between them has to be assembled by robots rather than wired by hand.",
+        "This project develops a modular PMAD network for that purpose. Electromechanical PMAD units are designed to integrate with the robotically assembled structure, so power connections are made as the structure is built. Prototype units were manufactured and connected into a network to demonstrate power transfer from a generator to a load.",
+        "Because a structure may contain many units and many connections, the project also models network reliability: how performance and the probability of failure change as modular networks grow. The work has been accepted as a paper to the IEEE Aerospace Conference."
       ],
       contributions: [
+        "Led the PMAD network initiative during my internship at NASA Ames.",
         "Designed modular electromechanical PMAD units in SolidWorks and manufactured 4+ units for the ARMADAS network.",
         "Demonstrated generator-to-load power transfer through the PMAD network at 95% efficiency.",
-        "Developed a reliability model that predicts the performance and failure probability of modular PMAD networks with 88% accuracy."
+        "Developed a reliability model that predicts the performance and failure probability of modular PMAD networks with 88% accuracy.",
+        "First author of the accepted IEEE Aerospace Conference paper."
       ],
-      tags: ["Space robotics"],
+      tags: ["Research", "Space robotics"],
       documents: [],
       videos: []
     },
@@ -176,8 +179,8 @@ window.PORTFOLIO = {
         software: ["ROS 2", "nav2 (SLAM, AMCL)", "RViz", "Gazebo"],
         products: ["TurtleBot3", "LiDAR", "IMU", "IR & ultrasonic rangefinders", "Load cell"]
       },
-      image: "assets/navigation-robot.jpg",
-      imageAlt: "Wheeled robot with a blue chassis and control board following white grid lines on a black floor",
+      image: "assets/navigation-slam.jpg",
+      imageAlt: "Laptop showing the robot's completed occupancy map of the maze in RViz, next to the TurtleBot3 on the lab table",
       description: [
         "Grid navigation and sensing: the robot localizes itself with odometry built on its forward and inverse kinematics, follows grid lines with IR sensors, and detects intersections. Sharp IR and ultrasonic rangefinders locate obstacles so it can avoid them. IMU sensor fusion detects inclines and descents and adjusts speed to reduce slip, and a load cell read through an AD620 instrumentation amplifier weighs the payload in real time.",
         "Autonomous mapping: on a TurtleBot3 running ROS 2, the robot explores an unknown maze with LiDAR-based SLAM. A custom node finds frontiers, the boundaries between explored and unexplored space, and ranks them by distance, heading, navigation risk, and unexplored area. A custom A* planner finds paths on a dilated configuration space with a risk map that keeps the robot away from walls, and a turn-drive controller follows the path. Once the map is complete, the robot returns to its start and uses AMCL to localize itself within the finished map."
@@ -190,7 +193,10 @@ window.PORTFOLIO = {
       ],
       tags: ["Mobile robots"],
       documents: [{ label: "Report (PDF)", url: "assets/RBE3002_Autonomous_SLAM_Report.pdf" }],
-      videos: [{ label: "Demos", url: "https://www.youtube.com/channel/UCxZn2MdALNB7seroPwPm4Qw" }]
+      videos: [
+        { label: "Demo 1", url: "https://youtu.be/6PzHe23I12I" },
+        { label: "Demo 2", url: "https://youtu.be/H5smt5IIpFw" }
+      ]
     },
     {
       id: "2dof-manipulator",
@@ -250,7 +256,7 @@ window.PORTFOLIO = {
         "Almost all participating restaurants reported that cleaning was easier by the end of testing.",
         "Co-wrote the report's introduction, findings, and conclusions and recommendations."
       ],
-      tags: ["Fieldwork"],
+      tags: ["Research", "Fieldwork"],
       documents: [
         { label: "Report (PDF)", url: "assets/IQP_FOG_Management_Bangkok.pdf" },
         { label: "Instagram Post (PNG)", url: "assets/IQP_Instagram_Post.png" }
