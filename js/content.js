@@ -40,8 +40,8 @@ window.PORTFOLIO = {
       dates: "Aug 2025 – Present",
       org: "WPI in partnership with the University of California, Irvine · Advised by Prof. Haichong Zhang and Prof. Yihao Zheng",
       image: "assets/mqp-gantry-cad.jpg",
-      imageAlt: "CAD model of a gantry-style manipulator holding an imaging probe inside a rectangular frame",
-      caption: "Early CAD concept of the gantry manipulator and probe mount.",
+      imageAlt: "Onshape CAD model of the gantry manipulator: an aluminum extrusion frame with X, Y, and vertical linear axes carrying the FLAME imaging probe",
+      caption: "Onshape CAD of the gantry manipulator carrying the FLAME probe.",
       paragraphs: [
         "Researchers at UC Irvine are developing FLAME (Fast Large Area Multiphoton Exoscope), a high-resolution optical imaging system for melanoma diagnosis. The probe has a small field of view and is currently positioned by hand on a manual arm, which is slow and depends on the operator's skill.",
         "Our six-person team is building a robotic system that finds a ring marker placed around a spot of interest on a patient's forearm and automatically aligns the probe over it. The project has three parts: a custom manipulator, an RGB-D vision pipeline that localizes the marker in 3D, and a simulation of the full workflow."
@@ -94,6 +94,7 @@ window.PORTFOLIO = {
       tags: ["Industrial automation", "Manipulators"],
       tools: ["Multi-robot", "UR5e", "FANUC", "PLC", "Modbus TCP", "Machine vision"],
       image: "https://img.youtube.com/vi/sUMbV3gleSE/hqdefault.jpg",
+      imageFit: "letterbox",
       imageAlt: "Video thumbnail of the palletizing workcell in operation",
       links: [
         { label: "Demo video", url: "https://youtu.be/sUMbV3gleSE" },
@@ -118,25 +119,42 @@ window.PORTFOLIO = {
       links: [{ label: "Videos", url: "https://www.youtube.com/channel/UCxZn2MdALNB7seroPwPm4Qw" }]
     },
     {
-      title: "Autonomous SLAM Robot",
-      year: "",
-      role: "RBE 3002 · team of 3",
+      title: "Autonomous Navigation & SLAM Robot",
+      year: "2025",
+      role: "Localization, sensing & navigation",
       summary:
-        "A TurtleBot3 that explores an unknown maze on its own with LiDAR, builds a map, returns to its start, and localizes itself in the finished map.",
+        "A mobile robot that localizes itself, navigates a grid while avoiding obstacles, and maps an unknown maze on its own before returning to its start.",
       highlights: [
-        "Mapped the entire maze in about 220 seconds with no collisions or human intervention",
-        "Custom frontier detection ranked by distance, heading, navigation risk, and unexplored area",
-        "Custom A* planner on a dilated C-space with a risk map that keeps the robot away from walls",
-        "Localized with AMCL in less than one full turn"
+        "Odometry-based localization within ±2 cm and ±8° over a 30 cm course",
+        "IMU sensor fusion detects inclines and adjusts speed to reduce slip; a load cell with an AD620 amplifier weighs the payload to ±3 g",
+        "Completed 98% of navigation tasks using IR line following with ultrasonic and IR rangefinders",
+        "Mapped an entire maze in about 220 seconds with SLAM, custom frontier exploration, an A* planner, and AMCL, with no collisions or human input"
       ],
       tags: ["Mobile robots"],
-      tools: ["ROS 2", "SLAM", "AMCL", "A*", "Gazebo", "RViz"],
-      image: "assets/slam-map.jpg",
-      imageAlt: "RViz view of the occupancy map, planned path, and frontiers in the maze",
+      tools: ["Sensor fusion", "ROS 2", "SLAM", "A*", "AMCL"],
+      image: "assets/navigation-robot.jpg",
+      imageAlt: "Wheeled robot with a blue chassis and control board following white grid lines on a black floor",
       links: [
         { label: "Report (PDF)", url: "assets/RBE3002_Autonomous_SLAM_Report.pdf" },
         { label: "Videos", url: "https://www.youtube.com/channel/UCxZn2MdALNB7seroPwPm4Qw" }
       ]
+    },
+    {
+      title: "2-DoF Planar Manipulator",
+      year: "2025",
+      role: "Mechanical design & motor control",
+      summary:
+        "A five-bar planar pick-and-place robot designed and simulated in SolidWorks and driven with inverse kinematics.",
+      highlights: [
+        "Optimized linkage geometry to reduce stress and raise payload capacity to 20 g",
+        "Synchronized servo, brushed DC, and brushless DC motors with PWM for ±0.8 mm precision",
+        "98% placement accuracy in a 2D workspace"
+      ],
+      tags: ["Manipulators", "Mechanical design"],
+      tools: ["SolidWorks", "Arduino", "Inverse kinematics"],
+      image: "assets/2dof-arm.jpg",
+      imageAlt: "3D-printed orange and green linkage arm with a gripper mounted on a wheeled robot base",
+      links: [{ label: "Demo video", url: "https://www.youtube.com/watch?v=YdptP1Qqu5k" }]
     },
     {
       title: "Microbial Grease Management in Bangkok's Food Districts",
@@ -156,39 +174,6 @@ window.PORTFOLIO = {
       links: [{ label: "Paper (PDF)", url: "assets/IQP_FOG_Management_Bangkok.pdf" }]
     },
     {
-      title: "Autonomous Navigation Robot",
-      year: "2025",
-      role: "Sensing, localization & navigation",
-      summary:
-        "A mobile robot that navigates a grid, adapts to inclines, avoids obstacles, and weighs its payload in real time.",
-      highlights: [
-        "Odometry-based localization within ±2 cm and ±8° over a 30 cm course",
-        "IMU sensor fusion detects inclines and adjusts speed to reduce slip",
-        "Load cell with an AD620 instrumentation amplifier weighs the payload to ±3 g",
-        "Completed 98% of navigation tasks using IR line following and rangefinders"
-      ],
-      tags: ["Mobile robots"],
-      tools: ["IMU", "Sensor fusion", "Embedded"],
-      image: "",
-      links: []
-    },
-    {
-      title: "2-DoF Planar Manipulator",
-      year: "2025",
-      role: "Mechanical design & motor control",
-      summary:
-        "A five-bar planar pick-and-place robot designed and simulated in SolidWorks and driven with inverse kinematics.",
-      highlights: [
-        "Optimized linkage geometry to reduce stress and raise payload capacity to 20 g",
-        "Synchronized servo, brushed DC, and brushless DC motors with PWM for ±0.8 mm precision",
-        "98% placement accuracy in a 2D workspace"
-      ],
-      tags: ["Manipulators", "Mechanical design"],
-      tools: ["SolidWorks", "Arduino", "Inverse kinematics"],
-      image: "",
-      links: []
-    },
-    {
       title: "Ford Model T Restoration",
       year: "2022 – 2023",
       role: "Team fabrication",
@@ -200,7 +185,8 @@ window.PORTFOLIO = {
       ],
       tags: ["Mechanical design"],
       tools: ["Fabrication", "Welding", "Machining"],
-      image: "",
+      image: "assets/model-t.jpg",
+      imageAlt: "Ford Model T being restored in a shop, with the radiator, front axle, and red-spoked wheels installed",
       links: []
     }
   ],

@@ -88,7 +88,7 @@
 
   var cards = [];
   P.projects.forEach(function (p) {
-    var thumb = el("div", { cls: "thumb" + (p.imageFit === "contain" ? " contain" : "") });
+    var thumb = el("div", { cls: "thumb" + (p.imageFit === "contain" ? " contain" : "") + (p.imageFit === "letterbox" ? " letterbox" : "") });
     if (p.image) {
       var img = el("img", { attrs: { src: safeUrl(p.image), alt: p.imageAlt || (p.title + " preview"), loading: "lazy" } });
       thumb.appendChild(img);
