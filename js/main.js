@@ -183,14 +183,4 @@
   (P.links || []).forEach(function (l) { $("contact-cta").appendChild(link(l, "btn")); });
   $("footer-text").textContent = "© " + new Date().getFullYear() + " " + P.name + (P.location ? " · " + P.location : "");
 
-  /* ---------- theme toggle (remembers choice) ---------- */
-  var root = document.documentElement;
-  try { var saved = localStorage.getItem("theme"); if (saved) root.setAttribute("data-theme", saved); } catch (e) {}
-  $("theme").addEventListener("click", function () {
-    var current = root.getAttribute("data-theme") ||
-      (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    var next = current === "dark" ? "light" : "dark";
-    root.setAttribute("data-theme", next);
-    try { localStorage.setItem("theme", next); } catch (e) {}
-  });
 })();
