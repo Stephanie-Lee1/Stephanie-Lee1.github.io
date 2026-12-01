@@ -74,7 +74,7 @@ window.PORTFOLIO = {
         "Building a simulation of the robot, human arm, and ring marker to test the full pipeline before deployment.",
         "Authored the proposal's hardware methodology, hardware deliverables, and risk analysis."
       ],
-      tags: ["Research", "Medical Robotics"],
+      tags: ["Research", "Medical Robotics", "Mechanical Design"],
       documents: [],
       videos: []
     },
@@ -106,16 +106,16 @@ window.PORTFOLIO = {
         "Developed a reliability model that predicts the performance and failure probability of modular PMAD networks with 88% accuracy.",
         "First author of the accepted IEEE Aerospace Conference paper."
       ],
-      tags: ["Research", "Space Robotics"],
+      tags: ["Research", "Space Robotics", "Mechanical Design"],
       documents: [],
       videos: []
     },
     {
       id: "palletizing-workcell",
       title: "Autonomous Palletizing Workcell",
-      category: "RBE 4815 Industrial Robotics",
+      category: "Industrial Automation",
       dates: "2025",
-      people: ["Dominic DiPofi", "Myles Leatherman", "Stephanie Lee", "Dhruv Madan"],
+      team: "4 team members",
       summary:
         "A multi-robot workcell in which two UR5e arms and a FANUC M-1iA, coordinated by a PLC, move randomly placed cubes onto conveyors, pair them, and stack them onto a pallet. The cell ran continuously with no human intervention and transferred 100% of blocks.",
       aspects: {
@@ -123,9 +123,8 @@ window.PORTFOLIO = {
         software: ["UR teach pendant", "FANUC programming", "Arduino PLC IDE (Structured Text)", "Modbus TCP"],
         products: ["2× UR5e", "FANUC M-1iA", "Arduino Opta PLC", "SICK PLOC2D vision", "Conveyors"]
       },
-      image: "https://img.youtube.com/vi/sUMbV3gleSE/hqdefault.jpg",
-      imageFit: "letterbox",
-      imageAlt: "Video still of the FANUC M-1iA delta robot and conveyor in the palletizing workcell",
+      image: "assets/palletizing-workcell.jpg",
+      imageAlt: "UR5e collaborative arm with a gripper above white cubes on a fixture plate, next to a conveyor belt",
       description: [
         "In industry, robots rarely work alone: several machines run in a line, and each one's behavior depends on the others. The goal of this project was to integrate two UR5e collaborative arms, a FANUC M-1iA delta robot, two conveyors, and a vision system into a single cell that relocates and palletizes cubes with no operator input.",
         "The first UR5e uses a SICK PLOC2D camera to find cubes scattered on a table and places them on a conveyor. The second UR5e picks cubes in pairs with a custom gripper, pausing the conveyor when it is not ready so no block falls off, and loads them into a feeder chute. The FANUC M-1iA then palletizes them in a 2×2×2 pattern. An Arduino Opta PLC coordinates the whole cell over Modbus TCP, using event-driven counters with rising-edge detection to track cubes in the feeder and on the pallet, and a RUN/STOP state machine that halts the cell when a pallet is complete until the operator clears it.",
@@ -138,13 +137,14 @@ window.PORTFOLIO = {
       ],
       tags: ["Industrial Automation"],
       documents: [{ label: "Report (PDF)", url: "assets/RBE4815_Palletizing_Workcell_Report.pdf" }],
-      videos: [{ label: "Demo", url: "https://youtu.be/sUMbV3gleSE" }]
+      videos: [{ label: "Demos", url: "https://www.youtube.com/playlist?list=PLR45yGY2--0iYRzwZTBhMCG0XQahkjKJ0" }]
     },
     {
       id: "color-sorting-robot",
       title: "Pick-And-Place Color Sorting Robot",
       category: "Manipulator Design & Control",
-      dates: "Aug – Oct 2025",
+      dates: "2025",
+      team: "3 team members",
       summary:
         "A 4-DoF manipulator that uses a calibrated camera to find colored balls and sort them. It reached 94% grasp success with sub-centimeter placement accuracy over 30+ trials.",
       aspects: {
@@ -164,56 +164,84 @@ window.PORTFOLIO = {
       ],
       tags: ["Industrial Automation"],
       documents: [],
-      videos: [{ label: "Demo", url: "https://youtu.be/rK4FoTDJ8zM" }]
+      videos: [{ label: "Demos", url: "https://www.youtube.com/playlist?list=PLGBuovZhavkY" }]
     },
     {
       id: "navigation-slam-robot",
       title: "Autonomous Navigation & SLAM Robot",
       category: "Mobile Robotics",
-      dates: "2025",
-      people: ["Stephanie Lee", "Jeronimo Ruiz", "Theodore Mah"],
+      dates: "2026",
+      team: "3 team members",
       summary:
-        "A mobile robot that localizes itself, navigates a grid while avoiding obstacles, and maps an unknown maze on its own. It mapped the full maze in about 220 seconds with no collisions or human input.",
+        "A TurtleBot3 that explores an unknown maze on its own with LiDAR, builds a map, returns to its start, and localizes itself in the finished map. It mapped the full maze in about 220 seconds with no collisions or human input.",
       aspects: {
         application: "Autonomous navigation & mapping",
         software: ["ROS 2", "nav2 (SLAM, AMCL)", "RViz", "Gazebo"],
-        products: ["TurtleBot3", "LiDAR", "IMU", "IR & ultrasonic rangefinders", "Load cell"]
+        products: ["TurtleBot3", "LiDAR"]
       },
       image: "assets/navigation-slam.jpg",
       imageAlt: "Laptop showing the robot's completed occupancy map of the maze in RViz, next to the TurtleBot3 on the lab table",
       description: [
-        "Grid navigation and sensing: the robot localizes itself with odometry built on its forward and inverse kinematics, follows grid lines with IR sensors, and detects intersections. Sharp IR and ultrasonic rangefinders locate obstacles so it can avoid them. IMU sensor fusion detects inclines and descents and adjusts speed to reduce slip, and a load cell read through an AD620 instrumentation amplifier weighs the payload in real time.",
-        "Autonomous mapping: on a TurtleBot3 running ROS 2, the robot explores an unknown maze with LiDAR-based SLAM. A custom node finds frontiers, the boundaries between explored and unexplored space, and ranks them by distance, heading, navigation risk, and unexplored area. A custom A* planner finds paths on a dilated configuration space with a risk map that keeps the robot away from walls, and a turn-drive controller follows the path. Once the map is complete, the robot returns to its start and uses AMCL to localize itself within the finished map."
+        "Autonomous navigation is a foundation for robots in warehouses, search and rescue, and planetary exploration, where they must work in unknown environments without constant human help. At its center is SLAM (simultaneous localization and mapping), which lets a robot build a map of its surroundings while estimating its own position within it.",
+        "On a TurtleBot3 running ROS 2, the robot explores an unknown maze with LiDAR-based SLAM. A custom node finds frontiers, the boundaries between explored and unexplored space, and ranks them by distance, heading, navigation risk, and unexplored area. A custom A* planner finds paths on a dilated configuration space with a risk map that keeps the robot away from walls, and a turn-drive controller follows the path. Once the map is complete, the robot returns to its start and uses AMCL to localize itself within the finished map."
       ],
       results: [
-        "Odometry-based localization within ±2 cm and ±8° over a 30 cm course.",
-        "Real-time payload weighing to ±3 g.",
-        "Completed 98% of navigation tasks.",
-        "Mapped the entire maze in about 220 seconds with no collisions or human intervention, and localized with AMCL in less than one full turn."
+        "Mapped the entire maze in about 220 seconds with no collisions or human intervention.",
+        "Returned to the starting point after mapping and localized with AMCL in less than one full turn."
       ],
       tags: ["Mobile Robotics"],
       documents: [{ label: "Report (PDF)", url: "assets/RBE3002_Autonomous_SLAM_Report.pdf" }],
-      videos: [
-        { label: "Demo 1", url: "https://youtu.be/6PzHe23I12I" },
-        { label: "Demo 2", url: "https://youtu.be/H5smt5IIpFw" }
-      ]
+      videos: [{ label: "Demos", url: "https://www.youtube.com/playlist?list=PLHNat9g684GQ" }]
+    },
+    {
+      id: "autonomous-navigation-robot",
+      title: "Autonomous Navigation Robot",
+      category: "Sensing & Perception",
+      dates: "2025",
+      summary:
+        "A mobile robot that localizes itself with odometry, follows a grid while avoiding obstacles, adapts its speed on slopes, and weighs its payload in real time. It completed 98% of navigation tasks.",
+      aspects: {
+        application: "Mobile robot sensing & navigation",
+        software: [],
+        products: ["IMU", "Load cell with AD620 amplifier", "IR line sensors", "Sharp IR & ultrasonic rangefinders"]
+      },
+      image: "assets/autonomous-navigation-robot.jpg",
+      imageAlt: "Mobile robot with a green 3D-printed body, a wheeled base, and an orange linkage arm with a gripper",
+      description: [
+        "This project combined several sensing systems on one mobile robot: odometry for localization, an IMU for terrain awareness, a load cell for payload monitoring, and IR, Sharp IR, and ultrasonic sensors for navigating a grid and avoiding obstacles."
+      ],
+      results: [
+        "Developed a real-time odometry-based localization system using forward and inverse kinematics, achieving positional accuracy within ±2 cm and orientation error under ±8° over a 30 cm test course.",
+        "Enhanced terrain adaptability through IMU sensor fusion that detected incline angles and descent transitions, enabling dynamic speed control to reduce slip and improve path tracking, and integrated a load cell payload-monitoring system with an AD620 instrumentation amplifier for real-time weighing with ±3 g accuracy.",
+        "Deployed grid navigation using IR line-following with intersection detection, combined with Sharp IR and ultrasonic rangefinders for obstacle localization and avoidance, successfully completing 98% of navigation tasks."
+      ],
+      tags: ["Mobile Robotics"],
+      documents: [],
+      videos: [{ label: "Demos", url: "https://www.youtube.com/playlist?list=PLR45yGY2--0gZEpVKwWJkoWnkXMQbtuoF" }]
     },
     {
       id: "2dof-manipulator",
       title: "2-DoF Planar Manipulator",
       category: "Mechanical Design & Motor Control",
-      dates: "Jan – Mar 2025",
+      dates: "2025",
+      team: "4 team members",
       summary:
-        "A five-bar planar pick-and-place robot designed and simulated in SolidWorks and driven with inverse kinematics. It placed objects with 98% accuracy and ±0.8 mm precision.",
+        "A four-bar linkage pick-and-place robot designed and simulated in SolidWorks and driven with inverse kinematics. It placed objects with 98% accuracy and ±0.8 mm precision.",
       aspects: {
         application: "Planar pick-and-place",
         software: ["SolidWorks", "Arduino IDE"],
-        products: ["Five-bar linkage", "Servo, brushed DC & brushless DC motors", "Gripper"]
+        products: ["Four-bar linkage", "Servo, brushed DC & brushless DC motors", "Gripper"]
       },
       image: "assets/2dof-arm.jpg",
-      imageAlt: "3D-printed orange and green linkage arm with a gripper mounted on a wheeled robot base",
+      imageAlt: "3D-printed orange four-bar linkage arm with a geared gripper on a green base",
+      gallery: [
+        { src: "assets/2dof-gallery-1.jpg", alt: "Top view of the gripper open, with its gear train and servo" },
+        { src: "assets/2dof-gallery-2.jpg", alt: "Top view of the gripper closed" },
+        { src: "assets/2dof-gallery-3.jpg", alt: "Side view of the four-bar linkage arm raised" },
+        { src: "assets/2dof-gallery-4.jpg", alt: "Arm reaching toward a tray with the gripper open" }
+      ],
       description: [
-        "The linkages for this five-bar planar manipulator were modeled and simulated in SolidWorks, and their geometry was optimized to reduce stress in the parts and raise the payload the arm can carry while keeping it structurally sound.",
+        "The linkages for this four-bar linkage manipulator were modeled and simulated in SolidWorks, and their geometry was optimized to reduce stress in the parts and raise the payload the arm can carry while keeping it structurally sound.",
         "The arm is driven by a mix of servo, brushed DC, and brushless DC motors, synchronized with PWM control in the Arduino IDE. Inverse kinematics in a 2D X–Y workspace turns target positions into joint commands for automated pick-and-place."
       ],
       results: [
@@ -221,16 +249,16 @@ window.PORTFOLIO = {
         "±0.8 mm motor-control precision.",
         "98% placement accuracy."
       ],
-      tags: ["Industrial Automation"],
+      tags: ["Industrial Automation", "Mechanical Design"],
       documents: [],
-      videos: [{ label: "Demo", url: "https://www.youtube.com/watch?v=YdptP1Qqu5k" }]
+      videos: [{ label: "Demos", url: "https://www.youtube.com/playlist?list=PLUS6XT4Lgcb4" }]
     },
     {
       id: "bangkok-grease-iqp",
       title: "Microbial Grease Management In Bangkok's Food Districts",
       category: "Interactive Qualifying Project · Bangkok, Thailand",
       dates: "2025 – 2026",
-      people: ["Santichote Chotmongkol", "Stephanie Lee", "Emily Lei", "Amanda Longo", "Punika Lueaboonchoo", "Noppaklao Phokho", "Jeronimo Ruiz Fernandez"],
+      people: ["Stephanie Lee", "Emily Lei", "Amanda Longo", "Jeronimo Ruiz Fernandez"],
       advisors: ["Prof. Elizabeth Ryder", "Prof. Douglas Creed", "Dr. Numpon Insin", "Dr. Panawan Vanaphuti", "Patompong Leksomboon"],
       partners: "SCG Chemicals (sponsor) · Chulalongkorn University",
       summary:
@@ -265,31 +293,31 @@ window.PORTFOLIO = {
     },
     {
       id: "model-t-restoration",
-      title: "Ford Model T Restoration",
-      category: "Team Fabrication",
-      dates: "Aug 2022 – May 2023",
+      title: "Ford Model-T Restoration",
+      category: "Mechanical Design",
+      dates: "2022 – 2023",
       summary:
-        "A team restoration of a Ford Model T covering the bodywork, suspension, engine, cooling, and steering. I led the custom manufacturing of replacement parts from scrap metal to match the original geometry.",
+        "A team restoration of a Ford Model-T covering the bodywork, suspension, engine, cooling, and steering. I led the custom manufacturing of replacement parts from scrap metal to match the original geometry.",
       aspects: {
         application: "Vehicle restoration",
         software: [],
-        products: ["Ford Model T", "Custom-fabricated parts"]
+        products: ["Ford Model-T", "Custom-fabricated parts"]
       },
       image: "assets/model-t.jpg",
-      imageAlt: "Ford Model T being restored in a shop, with the radiator, front axle, and red-spoked wheels installed",
+      imageAlt: "Ford Model-T being restored in a shop, with the radiator, front axle, and red-spoked wheels installed",
       description: [
-        "Working in a team, I helped restore a Ford Model T, focusing on the design and fabrication of its mechanical systems: the bodywork, suspension, engine, cooling, and steering.",
+        "Working in a team, I helped restore a Ford Model-T, focusing on the design and fabrication of its mechanical systems: the bodywork, suspension, engine, cooling, and steering.",
         "Many original parts were missing or damaged, so I led the custom manufacturing of replacements from scrap metal using manual tools such as a drill press, welder, bandsaw, and plasma cutter, combining conventional and improvised techniques to match the original part geometry."
       ],
       results: [],
-      tags: [],
+      tags: ["Mechanical Design"],
       documents: [],
       videos: []
     }
   ],
 
   // Filter buttons on the home page, in this order ("All" is added first automatically).
-  filters: ["Industrial Automation", "Medical Robotics", "Research", "Mobile Robotics", "Space Robotics"],
+  filters: ["Industrial Automation", "Medical Robotics", "Research", "Mobile Robotics", "Space Robotics", "Mechanical Design"],
 
   /* ---------- EXPERIENCE (About page) ---------- */
   experience: [
@@ -297,8 +325,8 @@ window.PORTFOLIO = {
       role: "Robotic Engineering Intern",
       org: "NASA Ames Research Center",
       location: "Moffett Field, CA",
-      start: "May 2026",
-      end: "Aug 2026",
+      start: "2026",
+      end: "2026",
       bullets: [
         "Led the power management and distribution (PMAD) network initiative for autonomous robotic construction of lunar surface infrastructure on the ARMADAS project.",
         "Designed modular electromechanical PMAD units in SolidWorks and manufactured 4+ units; demonstrated generator-to-load power transfer at 95% efficiency.",
@@ -320,8 +348,8 @@ window.PORTFOLIO = {
       role: "Technician Assistant Intern",
       org: "Jack Frost Auto Museum",
       location: "Washington, MI",
-      start: "Jun 2025",
-      end: "Jun 2025",
+      start: "2025",
+      end: "2025",
       bullets: [
         "Designed and fabricated custom automotive components to replace missing or damaged parts for full-scale vehicle restorations.",
         "Manufactured precision parts by cutting, grinding, welding, shaping, and bonding, working with a team of 10+ restoration specialists."
@@ -331,8 +359,8 @@ window.PORTFOLIO = {
       role: "Secretary",
       org: "IEEE WPI Student Chapter",
       location: "Worcester, MA",
-      start: "Feb 2025",
-      end: "Mar 2026",
+      start: "2025",
+      end: "2026",
       bullets: [
         "Coordinated communications with members, faculty, and industry partners, and kept executive board meeting minutes.",
         "Wrote weekly technical newsletters that increased member engagement by 30%."
@@ -342,8 +370,8 @@ window.PORTFOLIO = {
       role: "Site Director",
       org: "Integem",
       location: "Palo Alto, CA",
-      start: "Summer 2024",
-      end: "Summer 2025",
+      start: "2024",
+      end: "2025",
       bullets: [
         "Led a team of instructors in a robotics education program serving over 550 students.",
         "Taught robot assembly, mechanical systems, wiring, and Python, and troubleshot 100+ student robotics projects."
@@ -355,7 +383,7 @@ window.PORTFOLIO = {
     {
       degree: "B.S. Mechanical Engineering And B.S. Robotics Engineering",
       school: "Worcester Polytechnic Institute",
-      years: "Expected May 2027",
+      years: "Expected 2027",
       note: "GPA 3.83/4.0. Coursework: Modeling and Analysis of Mechatronic Systems, Industrial Robotics, Manipulation in Robotics, Mechanical Applications in Robotics, Statics, Dynamics"
     }
   ],

@@ -31,22 +31,35 @@
   /* ---------- dropdown menu (every page) ---------- */
   (function buildMenu() {
     var panel = $("menu-panel"), btn = $("menu-btn");
-    function group(title, items) {
+    function list(items) {
       var ul = el("ul");
       items.forEach(function (it) { ul.appendChild(el("li", {}, [link(it)])); });
-      panel.appendChild(el("div", { cls: "menu-group" }, [title ? el("p", { cls: "menu-h", text: title }) : null, ul]));
+      return ul;
     }
-    group("", [
+    function group(nodes) {
+      var g = el("div", { cls: "menu-group" });
+      nodes.forEach(function (n) { if (n) g.appendChild(n); });
+      panel.appendChild(g);
+      return g;
+    }
+    group([list([
       { label: "Home", url: "index.html" },
-      { label: "About & Interests", url: "about.html" },
-      { label: "Experience & Education", url: "about.html#experience" }
-    ]);
-    group("Current Projects", current.map(function (p) { return { label: p.title, url: projectUrl(p) }; }));
-    group("All Projects", P.projects.map(function (p) { return { label: p.title, url: projectUrl(p) }; }));
-    var more = [];
-    if (P.resume) more.push({ label: "Resume (PDF)", url: P.resume });
-    more.push({ label: "Contact", url: page === "project" ? "index.html#contact" : "#contact" });
-    group("", more);
+      { label: "About & Interests", url: "about.html" }
+    ])]);
+    group([
+      list([{ label: "Current Projects", url: "current.html" }]),
+      list(current.map(function (p) { return { label: p.title, url: projectUrl(p) }; }))
+    ]).classList.add("menu-sub-list");
+
+    var topics = (P.filters || []).filter(function (t) { return P.projects.some(function (p) { return (p.tags || []).indexOf(t) !== -1; }); });
+    var g = group([list([{ label: "All Projects", url: "projects.html" }])]);
+    topics.forEach(function (t) {
+      var d = el("details", { cls: "menu-topic" }, [el("summary", { text: t })]);
+      d.appendChild(list(P.projects.filter(function (p) { return (p.tags || []).indexOf(t) !== -1; })
+        .map(function (p) { return { label: p.title, url: projectUrl(p) }; })));
+      g.appendChild(d);
+    });
+    group([list([{ label: "Contact", url: "index.html#contact" }])]);
 
     function setOpen(open) {
       panel.hidden = !open;
@@ -55,7 +68,7 @@
     btn.addEventListener("click", function (e) { e.stopPropagation(); setOpen(panel.hidden); });
     document.addEventListener("click", function (e) { if (!panel.hidden && !panel.contains(e.target)) setOpen(false); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) { setOpen(false); btn.focus(); } });
-    panel.addEventListener("click", function (e) { if (e.target.tagName === "A") setOpen(false); });
+    panel.addEventListener("click", function (e) { e.stopPropagation(); if (e.target.tagName === "A") setOpen(false); });
   })();
 
   /* ---------- shared blocks ---------- */
@@ -117,7 +130,8 @@
       el("div", { cls: "meta", text: [p.category, p.dates].filter(Boolean).join(" · ") }),
       el("h3", { text: p.title })
     ]);
-    if (p.people && p.people.length) body.appendChild(el("p", { cls: "people", text: p.people.join(", ") }));
+    var teamText = p.people && p.people.length ? p.people.join(", ") : (p.team || "");
+    if (teamText) body.appendChild(el("p", { cls: "people", text: teamText }));
     body.appendChild(el("p", { cls: "summary", text: p.summary }));
     var rows = aspectRows(p);
     if (rows.length) {
@@ -131,20 +145,10 @@
     return a;
   }
 
-  /* ---------- HOME ---------- */
-  if (page === "home") {
-    document.title = P.name + " | Mechanical & Robotics Engineering";
-    $("hero-title").textContent = P.title;
-    $("hero-name").textContent = P.name;
-    $("hero-tagline").textContent = P.tagline;
-    renderAbout(P.about.paragraphs.slice(0, 2));
-
-    if (current.length) current.forEach(function (p) { $("current-grid").appendChild(card(p)); });
-    else $("current").remove();
-
-    var cards = P.projects.map(function (p) { var c = card(p); $("project-grid").appendChild(c); return c; });
+  function renderGrid(projects) {
+    var cards = projects.map(function (p) { var c = card(p); $("project-grid").appendChild(c); return c; });
     var tagSet = {};
-    P.projects.forEach(function (p) { (p.tags || []).forEach(function (t) { tagSet[t] = true; }); });
+    projects.forEach(function (p) { (p.tags || []).forEach(function (t) { tagSet[t] = true; }); });
     var tags = ["All"].concat(P.filters && P.filters.length ? P.filters.filter(function (t) { return tagSet[t]; }) : Object.keys(tagSet).sort());
     var btns = [];
     function applyFilter(tag) {
@@ -157,10 +161,29 @@
         b.addEventListener("click", function () { applyFilter(t); });
         btns.push(b); $("filters").appendChild(b);
       });
-      applyFilter("All");
+      var want = decodeURIComponent((location.hash || "").replace(/^#topic=/, ""));
+      applyFilter(tags.indexOf(want) !== -1 ? want : "All");
     } else { $("filters").remove(); }
+  }
+
+  /* ---------- HOME ---------- */
+  if (page === "home") {
+    document.title = P.name + " | Mechanical & Robotics Engineering";
+    $("hero-title").textContent = P.title;
+    $("hero-name").textContent = P.name;
+    $("hero-tagline").textContent = P.tagline;
+    renderAbout(P.about.paragraphs.slice(0, 2));
+
+    if (current.length) current.forEach(function (p) { $("current-grid").appendChild(card(p)); });
+    else $("current").remove();
+
+    renderGrid(P.projects);
     renderContact();
   }
+
+  /* ---------- ALL PROJECTS / CURRENT PROJECTS pages ---------- */
+  if (page === "projects") renderGrid(P.projects);
+  if (page === "current") current.forEach(function (p) { $("current-grid").appendChild(card(p)); });
 
   /* ---------- ABOUT ---------- */
   if (page === "about") {
@@ -187,7 +210,6 @@
       P.skills[g].forEach(function (s) { ul.appendChild(el("li", { text: s })); });
       $("skill-grid").appendChild(el("div", {}, [el("h3", { cls: "small-h", text: g }), ul]));
     });
-    renderContact();
   }
 
   /* ---------- PROJECT PAGE ---------- */
@@ -203,14 +225,14 @@
     } else {
       var p = P.projects[idx];
       document.title = p.title + " | " + P.name;
-      root.appendChild(el("p", { cls: "crumb" }, [link({ label: "← All Projects", url: "index.html#projects" })]));
+      root.appendChild(el("p", { cls: "crumb" }, [link({ label: "← All Projects", url: "projects.html" })]));
       root.appendChild(el("p", { cls: "eyebrow", text: [p.category, p.dates].filter(Boolean).join(" · ") }));
       root.appendChild(el("h1", { cls: "project-title", text: p.title }));
       root.appendChild(el("p", { cls: "lead", text: p.summary }));
 
       var facts = el("dl", { cls: "facts" });
       function fact(label, value) { if (value) { facts.appendChild(el("dt", { text: label })); facts.appendChild(el("dd", { text: value })); } }
-      fact("Team", (p.people || []).join(", "));
+      fact("Team", p.people && p.people.length ? p.people.join(", ") : p.team);
       fact("Advisors", (p.advisors || []).join(", "));
       fact("Partners", p.partners);
       aspectRows(p).forEach(function (r) { fact(r[0], r[1]); });
@@ -247,13 +269,15 @@
       if (mats.length) section("Reports & Videos", mats);
 
       if (p.gallery && p.gallery.length) {
-        section("Gallery", p.gallery.map(function (g) {
-          return el("figure", { cls: "gallery-item" }, [
+        var gal = el("div", { cls: "gallery" });
+        p.gallery.forEach(function (g) {
+          gal.appendChild(el("figure", { cls: "gallery-item" }, [
             el("a", { attrs: { href: safeUrl(g.src), target: "_blank", rel: "noopener" } }, [
               el("img", { attrs: { src: safeUrl(g.src), alt: g.alt || "", loading: "lazy" } })
             ])
-          ]);
-        }));
+          ]));
+        });
+        section("Gallery", [gal]);
       }
 
       var pager = $("pager");

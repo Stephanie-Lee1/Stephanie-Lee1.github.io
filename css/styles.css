@@ -104,6 +104,14 @@ section + section { border-top:1px solid var(--line); }
 .menu-panel[hidden] { display:none; }
 .menu-group { padding:6px 0; }
 .menu-group + .menu-group { border-top:1px solid var(--line); }
+.menu-sub-list ul + ul a, .menu-topic ul a { padding-left:30px; font-size:.86rem; }
+.menu-topic summary { list-style:none; cursor:pointer; padding:7px 16px 7px 30px; color:var(--muted); font-size:.9rem; display:flex; justify-content:space-between; align-items:center; }
+.menu-topic summary::-webkit-details-marker { display:none; }
+.menu-topic summary::after { content:"▸"; color:var(--accent); font-size:.8rem; transition:transform .15s; }
+.menu-topic[open] summary::after { transform:rotate(90deg); }
+.menu-topic summary:hover { color:#fff; background:rgba(110,164,245,.1); }
+.menu-topic ul a { padding-left:44px; font-size:.84rem; }
+.menu-topic[open] { background:rgba(110,164,245,.04); }
 .menu-h { font-family:var(--mono); font-size:.7rem; color:var(--accent) !important; letter-spacing:.12em; color:var(--faint); text-transform:uppercase; margin:6px 16px 4px; }
 .menu-panel ul { list-style:none; margin:0; padding:0; }
 .menu-panel a { display:block; padding:7px 16px; color:var(--muted); text-decoration:none; font-size:.92rem; line-height:1.35; }
@@ -188,7 +196,8 @@ a.card:hover { text-decoration:none; }
 .materials { list-style:none; padding:0 !important; margin:0 0 18px !important; display:flex; flex-wrap:wrap; gap:10px; }
 .materials a { display:inline-block; border:1px solid rgba(110,164,245,.45); color:var(--accent); border-radius:999px; padding:7px 15px; font-size:.82rem; text-decoration:none; }
 .materials a:hover { background:rgba(110,164,245,.12); text-decoration:none; }
-.gallery-item { margin:0; max-width:420px; }
+.gallery { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:14px; align-items:start; }
+.gallery-item { margin:0; }
 .gallery-item img { width:100%; display:block; border-radius:8px; border:1px solid var(--line); }
 .pager { display:grid; grid-template-columns:1fr 1fr; gap:16px; padding-top:48px; padding-bottom:56px; }
 .pager-link { display:flex; flex-direction:column; gap:4px; padding:16px 18px; border:1px solid var(--line); border-radius:9px; background:var(--surface); color:var(--text); text-decoration:none; font-size:.9rem; }
