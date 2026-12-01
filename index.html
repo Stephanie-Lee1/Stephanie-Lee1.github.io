@@ -6,26 +6,22 @@
   <title>Stephanie Lee | Mechanical &amp; Robotics Engineering</title>
   <meta name="description" content="Stephanie Lee: mechanical and robotics engineering portfolio. Research, projects, and experience in robotic mechanical design for aerospace and medical applications.">
   <meta name="theme-color" content="#171717">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f1720'/%3E%3Cpath d='M8 22L16 8l8 14z' fill='none' stroke='%2360a5fa' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23171717'/%3E%3Cpath d='M8 22L16 8l8 14z' fill='none' stroke='%236ea4f5' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="css/styles.css">
 </head>
-<body>
-  <a class="skip" href="#main">Skip to content</a>
+<body data-page="home">
+  <a class="skip" href="#main">Skip To Content</a>
 
   <header class="site-header">
     <div class="wrap bar">
-      <a class="brand" href="#top" id="brand">Portfolio</a>
-      <nav aria-label="Primary">
-        <a href="#about">About</a>
-        <a href="#current">Current</a>
-        <a href="#projects">Projects</a>
-        <a href="#experience">Professional Experience</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
-      </nav>
+      <a class="brand" href="index.html" id="brand">Stephanie Lee</a>
+      <div class="menu">
+        <button id="menu-btn" class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-panel">Menu <span aria-hidden="true">▾</span></button>
+        <nav id="menu-panel" class="menu-panel" aria-label="Site" hidden></nav>
+      </div>
     </div>
   </header>
 
@@ -35,28 +31,26 @@
         <p class="eyebrow" id="hero-title"></p>
         <h1 id="hero-name"></h1>
         <p class="lead" id="hero-tagline"></p>
-        <div class="cta" id="hero-cta"></div>
       </div>
     </section>
 
     <section id="about">
       <div class="wrap">
-        <h2>About &amp; Interests</h2>
-        <div class="about-grid">
+        <h2><a class="h-link" href="about.html">About &amp; Interests <span aria-hidden="true">→</span></a></h2>
+        <div class="about-wrap prose">
           <img id="headshot" class="headshot" alt="" width="640" height="640">
-          <div>
-            <div id="about-text" class="prose"></div>
-            <h3 class="small-h">Research Interests</h3>
-            <ul id="interests" class="chips"></ul>
-          </div>
+          <div id="about-text"></div>
+          <p><a class="more" href="about.html">Experience, Education &amp; Skills →</a></p>
         </div>
+        <h3 class="small-h">Research Interests</h3>
+        <ul id="interests" class="chips"></ul>
       </div>
     </section>
 
     <section id="current">
       <div class="wrap">
         <h2>Current Projects</h2>
-        <div id="current-list" class="featured"></div>
+        <div id="current-grid" class="grid"></div>
       </div>
     </section>
 
@@ -68,35 +62,17 @@
       </div>
     </section>
 
-    <section id="experience">
-      <div class="wrap">
-        <h2>Professional Experience</h2>
-        <ol id="timeline" class="timeline"></ol>
-        <h3 class="small-h">Education</h3>
-        <ul id="education" class="edu"></ul>
-      </div>
-    </section>
-
-    <section id="skills">
-      <div class="wrap">
-        <h2>Skills &amp; Tools</h2>
-        <div id="skill-grid" class="skill-grid"></div>
-      </div>
-    </section>
-
     <section id="contact">
       <div class="wrap">
         <h2>Contact</h2>
         <p class="lead" id="contact-text"></p>
-        <div class="cta" id="contact-cta"></div>
+        <ul id="contact-links" class="contact-links"></ul>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="wrap">
-      <span id="footer-text"></span>
-    </div>
+    <div class="wrap"><span id="footer-text"></span></div>
   </footer>
 
   <script src="js/content.js"></script>
